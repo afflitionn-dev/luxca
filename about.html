@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас - LuxCarShare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" type="image/x-icon" href="img/logo.jpeg">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="logo">LuxCarShare</div>
+        <nav>
+            <button class="nav-btn" onclick="location.href='index.html'">Главная</button>
+            <button class="nav-btn active" onclick="location.href='about.html'">О нас</button>
+            <button class="nav-btn" onclick="location.href='prices.html'">Цены</button>
+            <button class="nav-btn" onclick="location.href='cabinet.html'">Вход</button>
+        </nav>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <div class="about-content">
+            <h2>О компании LuxCarShare KZ</h2>
+            
+            <p>
+                Добро пожаловать в <strong>LuxCarShare KZ</strong> — премиальный сервис каршеринга в Казахстане, 
+                предлагающий только лучшие и самые спортивные автомобили в городе. Мы работаем с 2023 года и 
+                гордимся тем, что предоставляем нашим клиентам непревзойденный опыт аренды премиум-автомобилей.
+            </p>
+
+            <!-- Наш адрес -->
+<div class="address-container" onclick="openImageModal('https://img.freepik.com/premium-photo/large-warehouse-storage-goods-racks-shelves-goods-background_297535-5262.jpg?w=360', 'Наш офис в Алматы')">
+    <div class="container-content">
+        <div class="container-text">
+            <h3>📍 Наш адрес</h3>
+            <div class="address-details">
+                <div class="address-item">
+                    <strong>Город:</strong>
+                    <span>Алматы, Казахстан</span>
+                </div>
+                <div class="address-item">
+                    <strong>Адрес:</strong>
+                    <span>ул. Абая, 150</span>
+                </div>
+                <div class="address-item">
+                    <strong>Район:</strong>
+                    <span>Медеуский район</span>
+                </div>
+                <div class="address-item">
+                    <strong>Телефон:</strong>
+                    <span>+7 (727) 123-45-67</span>
+                </div>
+            </div>
+        </div>
+        <div class="container-image">
+            <img src="https://img.freepik.com/premium-photo/large-warehouse-storage-goods-racks-shelves-goods-background_297535-5262.jpg?w=360" alt="Карта расположения" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDIwMCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjMWExYTFhIi8+CjxwYXRoIGQ9Ik04MCA1MEgxMjBNMTAwIDMwVjcwTTcwIDkwTDEzMCA1ME0xMzAgOTBMNzAgNTAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9IjUwIiByPSI4IiBmaWxsPSIjZmZmIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9IjUwIiByPSIzIiBmaWxsPSIjMWExYTFhIi8+Cjwvc3ZnPgo='">
+        </div>
+    </div>
+</div>
+
+            <!-- Наша миссия -->
+<div class="mission-container" onclick="openImageModal('https://iteraciya.ru/upload/iblock/253/ixaf31rnc2uj97jf33drwcvkz9777gm6.jpg', 'Наша миссия - доступная роскошь')">
+    <div class="container-content">
+        <div class="container-text">
+            <h3>🎯 Наша миссия</h3>
+            <p>
+                Наша миссия — предоставить каждому клиенту возможность прикоснуться к миру роскошных 
+                автомобилей. Мы верим, что каждый заслуживает испытать адреналин от управления 
+                Mercedes, Lexus, Audi или Porsche. LuxCarShare KZ делает премиум-класс доступным!
+            </p>
+        </div>
+        <div class="container-image">
+            <img src="https://iteraciya.ru/upload/iblock/253/ixaf31rnc2uj97jf33drwcvkz9777gm6.jpg" alt="Наша миссия" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDIwMCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjMWExYTFhIi8+CjxwYXRoIGQ9Ik03NSA1MEgxMjVNODcuNSA2MlYzOCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iNzUiIHI9IjE1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4K'">
+        </div>
+    </div>
+</div>
+
+            <h3>🚗 Наш автопарк</h3>
+            <p>
+                Мы специализируемся исключительно на премиум-сегменте. В нашем автопарке представлены 
+                только топовые марки: <strong>Mercedes-Benz, Lexus, Audi и Porsche</strong>. Каждый 
+                автомобиль проходит тщательную проверку и регулярное техническое обслуживание, чтобы 
+                гарантировать вашу безопасность и комфорт.
+            </p>
+
+           <!-- Наши ценности -->
+<div class="values-container" onclick="openImageModal('https://s0.rbk.ru/v6_top_pics/media/img/8/15/756324973097158.jpg', 'Наши корпоративные ценности')">
+    <div class="container-content">
+        <div class="container-text">
+            <h3>✨ Наши ценности</h3>
+            <div class="values-grid">
+                <div class="value-item">
+                    <strong>Качество:</strong>
+                    Только лучшие автомобили, только лучший сервис.
+                </div>
+                <div class="value-item">
+                    <strong>Безопасность:</strong>
+                    Все автомобили застрахованы и регулярно проходят техосмотр.
+                </div>
+                <div class="value-item">
+                    <strong>Прозрачность:</strong>
+                    Никаких скрытых платежей — все честно и открыто.
+                </div>
+                
+            </div>
+        </div>
+        <div class="container-image">
+            <img src="https://s0.rbk.ru/v6_top_pics/media/img/8/15/756324973097158.jpg" alt="Наши ценности" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDIwMCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjMWExYTFhIi8+CjxwYXRoIGQ9Ik02MCA0MEg5MFY3MEg2MFY0MFpNMTEwIDQwSDE0MFY3MEgxMTBWNDBaTTYwIDgwSDkwVjExMEg2MFY4MFpNMTEwIDgwSDE0MFYxMTBIMTEwVjgwWiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz4KPGNpcmNsZSBjeD0iNzUiIGN5PSI1NSIgcj0iNSIgZmlsbD0iI2ZmZiIvPgo8Y2lyY2xlIGN4PSIxMjUiIGN5PSI1NSIgcj0iNSIgZmlsbD0iI2ZmZiIvPgo8Y2lyY2xlIGN4PSI3NSIgY3k9Ijk1IiByPSI1IiBmaWxsPSIjZmZmIi8+CjxjaXJjbGUgY3g9IjEyNSIgY3k9Ijk1IiByPSI1IiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPgo='">
+        </div>
+    </div>
+</div>
+            <div class="highlight">
+                ⚠️ <strong>ВАЖНО:</strong> Мы предоставляем автомобили только клиентам с действующим 
+                водительским удостоверением. Нет прав — нет аренды. Это обязательное требование для 
+                безопасности всех участников дорожного движения.
+            </div>
+
+            <h3>📊 Наши достижения</h3>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="number">5000+</span>
+                    <span class="label">Довольных клиентов</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">15</span>
+                    <span class="label">Премиум автомобилей</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">24/7</span>
+                    <span class="label">Поддержка клиентов</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">2023</span>
+                    <span class="label">Год основания</span>
+                </div>
+            </div>
+
+           <!-- Почему выбирают нас -->
+<div class="why-choose-container" onclick="openImageModal('https://www.mkslift.ru/UserFiles/images/%D0%92%D0%AB%D0%91%D0%98%D0%A0%D0%90%D0%AE%D0%A2%20%D0%9D%D0%90%D0%A1(1).jpg', 'Премиум качество и сервис')">
+    <div class="container-content">
+        <div class="container-text">
+            <h3>🌟 Почему выбирают нас?</h3>
+            <p>
+                За короткое время работы мы завоевали доверие тысяч клиентов благодаря нашему 
+                профессионализму, качеству сервиса и искренней любви к автомобилям. Каждый день 
+                мы помогаем людям осуществить их мечты — хотя бы на несколько часов стать владельцем 
+                роскошного спортивного автомобиля.
+            </p>
+        </div>
+        <div class="container-image">
+            <img src="https://www.mkslift.ru/UserFiles/images/%D0%92%D0%AB%D0%91%D0%98%D0%A0%D0%90%D0%AE%D0%A2%20%D0%9D%D0%90%D0%A1(1).jpg" alt="Почему выбирают нас" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDIwMCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjMWExYTFhIi8+CjxwYXRoIGQ9Ik02MCA1MEgxNDBNNjAgNzVIMTQwTTYwIDEwMEgxNDAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNzUiIHI9IjgiIGZpbGw9IiNmZmYiLz4KPC9zdmc+'">
+        </div>
+    </div>
+</div>
+            <p style="text-align: center; margin-top: 40px; font-size: 1.2rem; color: #ffd700;">
+                <strong>LuxCarShare KZ — ваш путь к премиум-классу!</strong>
+            </p>
+        </div>
+    </div>
+
+     <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>О компании</h3>
+                <p>LuxCarShare KZ — премиальный сервис аренды спортивных автомобилей в Казахстане с 2023 года.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p>📍 г. Алматы, ул. Абая, 150</p>
+                <p>📞 +7 (727) 123-45-67</p>
+                <p>✉️ info@luxcarshare.kz</p>
+            </div>
+            <div class="footer-section">
+                <h3>Навигация</h3>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="prices.html">Цены</a></li>
+                    <li><a href="cabinet.html">Личный кабинет</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Режим работы</h3>
+                <p>Понедельник - Воскресенье</p>
+                <p>09:00 - 21:00</p>
+                <p>Поддержка: 24/7</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023-2025 LuxCarShare KZ. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Модальное окно аренды -->
+    <div class="modal" id="rentalModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2 id="modalCarName"></h2>
+            <div class="rental-options" id="rentalOptions"></div>
+            <button class="pay-btn" onclick="processPayment()">Оплатить</button>
+        </div>
+    </div>
+
+   
+    <!-- Cookie баннер -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-content">
+            <p>Мы используем cookies для улучшения опыта. Принять?</p>
+            <button class="cookie-accept" onclick="acceptCookies()">Принять</button>
+        </div>
+    </div>
+
+    <!-- JavaScript для cookie баннера -->
+    <script>
+        function checkCookies() {
+            const cookiesAccepted = getCookie('cookies_accepted');
+            if (!cookiesAccepted) {
+                document.getElementById('cookieBanner').classList.add('active');
+            }
+        }
+
+        function acceptCookies() {
+            setCookie('cookies_accepted', 'true', 365);
+            document.getElementById('cookieBanner').classList.remove('active');
+        }
+
+        function setCookie(name, value, days) {
+            const date = new Date();
+            date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+            const expires = "expires=" + date.toUTCString();
+            document.cookie = name + "=" + value + ";" + expires + ";path=/";
+        }
+
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for (let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+            }
+            return null;
+        }
+
+        window.onload = function() {
+            checkCookies();
+        };
+    </script>
+   <script>
+    // Функции для работы с модальным окном изображений
+    function openImageModal(imageSrc, caption) {
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const imageCaption = document.getElementById('imageCaption');
+        
+        modalImage.src = imageSrc;
+        imageCaption.textContent = caption;
+        modal.classList.add('active');
+        
+        // Блокируем прокрутку страницы
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeImageModal() {
+        const modal = document.getElementById('imageModal');
+        modal.classList.remove('active');
+        
+        // Разблокируем прокрутку страницы
+        document.body.style.overflow = '';
+    }
+
+    // Закрытие по клику вне изображения
+    document.getElementById('imageModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeImageModal();
+        }
+    });
+
+    // Закрытие по ESC
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeImageModal();
+        }
+    });
+
+    // Анимация при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+        const containers = document.querySelectorAll('.mission-container, .why-choose-container, .address-container, .values-container');
+        
+        containers.forEach((container, index) => {
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(30px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'all 0.6s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 200 * index);
+        });
+    });
+</script>
+   
+<!-- Модальное окно для изображений -->
+<div class="image-modal" id="imageModal">
+    <div class="modal-image-container">
+        <button class="modal-close-btn" onclick="closeImageModal()">&times;</button>
+        <img class="modal-image" id="modalImage" src="" alt="Увеличенное изображение">
+        <div class="image-caption" id="imageCaption"></div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цены - LuxCarShare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" type="image/x-icon" href="img/logo.jpeg">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="logo">LuxCarShare KZ</div>
+        <nav>
+            <button class="nav-btn" onclick="location.href='index.html'">Главная</button>
+            <button class="nav-btn" onclick="location.href='about.html'">О нас</button>
+            <button class="nav-btn active" onclick="location.href='prices.html'">Цены</button>
+            <button class="nav-btn" onclick="location.href='cabinet.html'">Вход</button>
+        </nav>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <h2 style="text-align: center; color: #646464; font-size: 2.5rem; margin-bottom: 40px;">
+            Наш автопарк
+        </h2>
+
+        <!-- Сетка автомобилей -->
+        <div class="cars-grid" id="carsGrid"></div>
+
+        <!-- Пагинация -->
+        <div class="pagination">
+            <button id="prevBtn" onclick="changePage(-1)">← Назад</button>
+            <button class="active" onclick="goToPage(1)">1</button>
+            <button onclick="goToPage(2)">2</button>
+            <button id="nextBtn" onclick="changePage(1)">Вперед →</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>О компании</h3>
+                <p>LuxCarShare — премиальный сервис аренды спортивных автомобилей в Казахстане с 2023 года.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p>📍 г. Алматы, ул. Абая, 150</p>
+                <p>📞 +7 (727) 123-45-67</p>
+                <p>✉️ info@luxcarshare.kz</p>
+            </div>
+            <div class="footer-section">
+                <h3>Навигация</h3>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="prices.html">Цены</a></li>
+                    <li><a href="cabinet.html">Личный кабинет</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Режим работы</h3>
+                <p>Понедельник - Воскресенье</p>
+                <p>09:00 - 21:00</p>
+                <p>Поддержка: 24/7</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023-2025 LuxCarShare KZ. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Модальное окно аренды -->
+    <div class="modal" id="rentalModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2 id="modalCarName"></h2>
+            <div class="rental-options" id="rentalOptions"></div>
+            <button class="pay-btn" onclick="processPayment()">Оплатить</button>
+        </div>
+    </div>
+
+    <!-- Cookie баннер -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-content">
+            <p>Мы используем cookies для улучшения опыта. Принять?</p>
+            <button class="cookie-accept" onclick="acceptCookies()">Принять</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+   // База данных автомобилей с характеристиками
+const cars = [
+    // Страница 1
+    { 
+        name: 'Mercedes AMG GT', 
+        price: 5000, 
+        image: 'https://agluxurywheels.com/img/gallery/mercedes-benz-amg-gt-agl46-spec3-matte-black-liquid-bronze-1.jpg',
+        specs: {
+            engine: '4.0L V8 Biturbo',
+            power: '585 л.с.',
+            acceleration: '3.6 сек (0-100 км/ч)',
+            transmission: '7-ступ. АКПП',
+            drive: 'Задний привод',
+            year: '2023'
+        }
+    },
+    { 
+        name: 'Lexus LC 500', 
+        price: 4500, 
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrR1K6xmDGam9EctIVhqiXkvO4bFB7r75ifg&s',
+        specs: {
+            engine: '5.0L V8',
+            power: '477 л.с.',
+            acceleration: '4.7 сек (0-100 км/ч)',
+            transmission: '10-ступ. АКПП',
+            drive: 'Задний привод',
+            year: '2023'
+        }
+    },
+    { 
+        name: 'Audi R8', 
+        price: 6000, 
+        image: 'https://images.drive.ru/i/0/5c77ca4cec05c40f4c00011c.jpg',
+        specs: {
+            engine: '5.2L V10',
+            power: '620 л.с.',
+            acceleration: '3.1 сек (0-100 км/ч)',
+            transmission: '7-ступ. S tronic',
+            drive: 'Полный привод (quattro)',
+            year: '2024'
+        }
+    },
+    { 
+        name: 'Porsche 911', 
+        price: 5500, 
+        image: 'https://avatars.mds.yandex.net/get-autoru-vos/1778510/4417e9cfd0ed6ee96c6fd904cfa170a3/456x342',
+        specs: {
+            engine: '3.0L Twin-Turbo Flat-6',
+            power: '450 л.с.',
+            acceleration: '3.8 сек (0-100 км/ч)',
+            transmission: '8-ступ. PDK',
+            drive: 'Задний привод',
+            year: '2023'
+        }
+    },
+    { 
+        name: 'Mercedes S-Class', 
+        price: 4000, 
+        image: 'https://www.electrifying.com/files/Ow_DDusoxbN8WMvi/Original-39274-210302SClassJL0082.jpg',
+        specs: {
+            engine: '3.0L Inline-6 + EQ Boost',
+            power: '435 л.с.',
+            acceleration: '4.9 сек (0-100 км/ч)',
+            transmission: '9-ступ. АКПП',
+            drive: 'Полный привод (4MATIC)',
+            year: '2023'
+        }
+    },
+    { 
+        name: 'Audi RS7', 
+        price: 5200, 
+        image: 'https://motor.ru/imgs/2023/07/22/06/6015915/52458986bb927a0a675832da0d0450ad6434dd27.jpg',
+        specs: {
+            engine: '4.0L V8 Twin-Turbo',
+            power: '600 л.с.',
+            acceleration: '3.6 сек (0-100 км/ч)',
+            transmission: '8-ступ. Tiptronic',
+            drive: 'Полный привод (quattro)',
+            year: '2023'
+        }
+    },
+    // Страница 2
+    { 
+        name: 'Lexus RX 350', 
+        price: 3500, 
+        image: 'https://arendacar.ru/wp-content/uploads/2023/10/713bd21c5c5faff1e3d1b802ebae8a37-e1730175139993.jpg',
+        specs: {
+            engine: '3.5L V6',
+            power: '295 л.с.',
+            acceleration: '7.9 сек (0-100 км/ч)',
+            transmission: '8-ступ. АКПП',
+            drive: 'Полный привод',
+            year: '2023'
+        }
+    },
+    { 
+        name: 'Audi A8', 
+        price: 4200, 
+        image: 'https://fleet.com.pl/images/1140x760/filemanager/photos/uploads/posts/3915/DSC_0225.jpg',
+        specs: {
+            engine: '3.0L V6 TFSI',
+            power: '340 л.с.',
+            acceleration: '5.6 сек (0-100 км/ч)',
+            transmission: '8-ступ. Tiptronic',
+            drive: 'Полный привод (quattro)',
+            year: '2023'
+        }
+    },
+    { 
+        name: 'Porsche Cayenne', 
+        price: 4800, 
+        image: 'https://di-uploads-pod15.dealerinspire.com/porscheomaha/uploads/2022/02/Test-Drive-the-2022-Porsche-Cayenne-at-Porsche-Omaha.jpg',
+        specs: {
+            engine: '3.0L V6 Turbo',
+            power: '340 л.с.',
+            acceleration: '6.2 сек (0-100 км/ч)',
+            transmission: '8-ступ. Tiptronic S',
+            drive: 'Полный привод',
+            year: '2023'
+        }
+    },
+    { 
+        name: 'Mercedes GLE Coupe', 
+        price: 4300, 
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1pcZ1hjkiP50TVzselngBORUFOOWT-IiLRPfJfEc1wFDFwBfxazcDc6_kLUx1i0vOacQ&usqp=CAU',
+        specs: {
+            engine: '3.0L Inline-6 + EQ Boost',
+            power: '367 л.с.',
+            acceleration: '5.7 сек (0-100 км/ч)',
+            transmission: '9-ступ. АКПП',
+            drive: 'Полный привод (4MATIC)',
+            year: '2023'
+        }
+    },
+    { 
+        name: 'Lexus ISF', 
+        price: 3800, 
+        image: 'https://i.ytimg.com/vi/ykhbptXwJAo/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCg3uD9bYCDuKfUnJSvzzkVoKTgyw',
+        specs: {
+            engine: '5.0L V8',
+            power: '423 л.с.',
+            acceleration: '4.6 сек (0-100 км/ч)',
+            transmission: '8-ступ. АКПП',
+            drive: 'Задний привод',
+            year: '2023'
+        }
+    },
+    { 
+        name: 'Porsche Panamera', 
+        price: 5300, 
+        image: 'https://avatars.mds.yandex.net/get-verba/1030388/2a000001609757d57c452e066e042f071a45/auto_main',
+        specs: {
+            engine: '2.9L V6 Twin-Turbo',
+            power: '330 л.с.',
+            acceleration: '5.6 сек (0-100 км/ч)',
+            transmission: '8-ступ. PDK',
+            drive: 'Полный привод',
+            year: '2023'
+        }
+    }
+];
+
+let currentPage = 1;
+const carsPerPage = 6;
+let selectedCar = null;
+let selectedPeriod = null;
+
+// Отображение автомобилей
+function displayCars() {
+    const startIndex = (currentPage - 1) * carsPerPage;
+    const endIndex = startIndex + carsPerPage;
+    const carsToShow = cars.slice(startIndex, endIndex);
+
+    const grid = document.getElementById('carsGrid');
+    grid.innerHTML = '';
+
+    carsToShow.forEach((car, index) => {
+        const card = document.createElement('div');
+        card.className = 'car-card';
+        card.onclick = () => openModal(startIndex + index);
+        card.innerHTML = `
+            <img src="${car.image}" alt="${car.name}">
+            <div class="car-info">
+                <h3>${car.name}</h3>
+                <p class="price">${car.price.toLocaleString()} ₸/час</p>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+
+    updatePagination();
+}
+
+// Обновление пагинации
+function updatePagination() {
+    const totalPages = Math.ceil(cars.length / carsPerPage);
+    document.getElementById('prevBtn').disabled = currentPage === 1;
+    document.getElementById('nextBtn').disabled = currentPage === totalPages;
+
+    const buttons = document.querySelectorAll('.pagination button');
+    buttons.forEach((btn, idx) => {
+        if (idx > 0 && idx < buttons.length - 1) {
+            btn.classList.toggle('active', idx === currentPage);
+        }
+    });
+}
+
+// Изменение страницы
+function changePage(direction) {
+    const totalPages = Math.ceil(cars.length / carsPerPage);
+    currentPage += direction;
+    if (currentPage < 1) currentPage = 1;
+    if (currentPage > totalPages) currentPage = totalPages;
+    displayCars();
+}
+
+// Переход на страницу
+function goToPage(page) {
+    currentPage = page;
+    displayCars();
+}
+
+// Открытие модального окна
+function openModal(carIndex) {
+    selectedCar = cars[carIndex];
+    const modal = document.getElementById('rentalModal');
+    const modalCarName = document.getElementById('modalCarName');
+    const rentalOptions = document.getElementById('rentalOptions');
+
+    modalCarName.textContent = selectedCar.name;
+
+    // Создаем HTML для характеристик
+    const specsHTML = `
+        <div class="car-specs">
+            <h3 style="color: #ffffff; margin-bottom: 15px; text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);">Характеристики</h3>
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <span class="spec-label">Двигатель:</span>
+                    <span class="spec-value">${selectedCar.specs.engine}</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Мощность:</span>
+                    <span class="spec-value">${selectedCar.specs.power}</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Разгон 0-100:</span>
+                    <span class="spec-value">${selectedCar.specs.acceleration}</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Коробка:</span>
+                    <span class="spec-value">${selectedCar.specs.transmission}</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Привод:</span>
+                    <span class="spec-value">${selectedCar.specs.drive}</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Год:</span>
+                    <span class="spec-value">${selectedCar.specs.year}</span>
+                </div>
+            </div>
+        </div>
+    `;
+
+    const periods = [
+        { label: '1 час', hours: 1, discount: 0 },
+        { label: '12 часов', hours: 12, discount: 0 },
+        { label: '1 день', hours: 24, discount: 0.1 },
+        { label: '1 неделя', hours: 168, discount: 0.2 }
+    ];
+
+    rentalOptions.innerHTML = specsHTML + '<h3 style="color: #ffffff; margin: 25px 0 15px 0; text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);">Период аренды</h3>';
+    
+    periods.forEach((period) => {
+        const basePrice = selectedCar.price * period.hours;
+        const finalPrice = basePrice * (1 - period.discount);
+        
+        const option = document.createElement('div');
+        option.className = 'rental-option';
+        option.onclick = () => selectPeriod(option, period.label, finalPrice);
+        option.innerHTML = `
+            <span class="period">${period.label}</span>
+            <span class="price">${Math.round(finalPrice).toLocaleString()} ₸</span>
+        `;
+        rentalOptions.appendChild(option);
+    });
+
+    modal.classList.add('active');
+}
+
+// Закрытие модального окна
+function closeModal() {
+    document.getElementById('rentalModal').classList.remove('active');
+    selectedPeriod = null;
+}
+
+// Выбор периода аренды
+function selectPeriod(element, period, price) {
+    document.querySelectorAll('.rental-option').forEach(opt => {
+        opt.classList.remove('selected');
+    });
+    element.classList.add('selected');
+    selectedPeriod = { period, price };
+}
+
+// Обработка оплаты
+function processPayment() {
+    if (!selectedPeriod) {
+        alert('Пожалуйста, выберите период аренды!');
+        return;
+    }
+
+    const nickname = localStorage.getItem('userNickname');
+    if (!nickname) {
+        alert('Пожалуйста, войдите в аккаунт.');
+        window.location.href = 'cabinet.html';
+        return;
+    }
+
+    const rental = {
+        car: selectedCar.name,
+        period: selectedPeriod.period,
+        price: selectedPeriod.price,
+        date: new Date().toLocaleString('ru-RU')
+    };
+
+    let rentals = JSON.parse(localStorage.getItem('rentals') || '[]');
+    rentals.push(rental);
+    localStorage.setItem('rentals', JSON.stringify(rentals));
+
+    alert('Оплата прошла успешно! Автомобиль забронирован.');
+    closeModal();
+}
+
+// Cookie функции
+function checkCookies() {
+    const cookiesAccepted = getCookie('cookies_accepted');
+    if (!cookiesAccepted) {
+        document.getElementById('cookieBanner').classList.add('active');
+    }
+}
+
+function acceptCookies() {
+    setCookie('cookies_accepted', 'true', 365);
+    document.getElementById('cookieBanner').classList.remove('active');
+}
+
+function setCookie(name, value, days) {
+    const date = new Date();
+    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+    const expires = "expires=" + date.toUTCString();
+    document.cookie = name + "=" + value + ";" + expires + ";path=/";
+}
+
+function getCookie(name) {
+    const nameEQ = name + "=";
+    const ca = document.cookie.split(';');
+    for (let i = 0; i < ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+        if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+    }
+    return null;
+}
+
+// Инициализация
+window.onload = function() {
+    displayCars();
+    checkCookies();
+};
+    </script>
+</body>
+</html>

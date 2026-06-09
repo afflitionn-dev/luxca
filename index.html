@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxCarShare - Премиум каршеринг в Казахстане</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" type="image/x-icon" href="img/logo.jpeg">
+</head>
+<body>
+    <!-- Стартовая анимация логотипа -->
+    <div class="logo-splash" id="logoSplash">
+        <img src="img/logo.jpeg" alt="LuxCarShare KZ" class="logo-splash-image" id="logoSplashImage">
+    </div>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="logo">LuxCarShare</div>
+        <nav>
+            <button class="nav-btn active" onclick="location.href='index.html'">Главная</button>
+            <button class="nav-btn" onclick="location.href='about.html'">О нас</button>
+            <button class="nav-btn" onclick="location.href='prices.html'">Цены</button>
+            <button class="nav-btn" onclick="location.href='cabinet.html'">Вход</button>
+        </nav>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <!-- Hero секция -->
+        <div class="hero">
+            <h1>Премиум каршеринг в Казахстане</h1>
+            <p>Арендуйте лучшие спортивные автомобили по выгодным ценам. Быстро, удобно и безопасно!</p>
+            <button class="cta-btn" onclick="location.href='prices.html'">Арендовать сейчас</button>
+        </div>
+
+        <!-- Преимущества -->
+        <div class="advantages">
+            <div class="advantage-card">
+                <h3>⚡ Быстрая аренда</h3>
+                <p>Оформите аренду за 5 минут через наш удобный онлайн-сервис. Никаких очередей и бумажной волокиты!</p>
+            </div>
+            <div class="advantage-card">
+                <h3>🔒 Безопасные сделки</h3>
+                <p>Все транзакции защищены современными системами безопасности. Ваши данные в полной сохранности.</p>
+            </div>
+            <div class="advantage-card">
+                <h3>🎯 Премиум поддержка</h3>
+                <p>Наша служба поддержки работает 24/7. Мы всегда готовы помочь вам в любой ситуации.</p>
+            </div>
+        </div>
+
+        <!-- Скидки -->
+        <div class="discounts">
+            <h2>🎉 Специальные предложения</h2>
+            <div class="discount-list">
+                <div class="discount-item">
+                    <span class="percent">10%</span>
+                    <span class="text">Скидка на аренду на 1 день</span>
+                </div>
+                <div class="discount-item">
+                    <span class="percent">20%</span>
+                    <span class="text">Скидка на аренду на неделю</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Автомобили -->
+        <div class="cars-highlight">
+            <h2>Только лучшие и самые спортивные автомобили города</h2>
+            <p style="color: #e0e0e0; margin-top: 15px; font-size: 1.1rem;">
+                Мы предлагаем исключительно премиум-класс: Mercedes, Lexus, Audi, Porsche
+            </p>
+            <div class="car-brands">
+                <span>Mercedes</span>
+                <span>Lexus</span>
+                <span>Audi</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>О компании</h3>
+                <p>LuxCarShare KZ — премиальный сервис аренды спортивных автомобилей в Казахстане с 2023 года.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p>📍 г. Алматы, ул. Абая, 150</p>
+                <p>📞 +7 (727) 123-45-67</p>
+                <p>✉️ info@luxcarshare.kz</p>
+            </div>
+            <div class="footer-section">
+                <h3>Навигация</h3>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="prices.html">Цены</a></li>
+                    <li><a href="cabinet.html">Личный кабинет</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Режим работы</h3>
+                <p>Понедельник - Воскресенье</p>
+                <p>09:00 - 21:00</p>
+                <p>Поддержка: 24/7</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023-2025 LuxCarShare KZ. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Cookie баннер -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-content">
+            <p>Мы используем cookies для улучшения опыта. Принять?</p>
+            <button class="cookie-accept" onclick="acceptCookies()">Принять</button>
+        </div>
+    </div>
+
+    <!-- JavaScript для cookie баннера и анимации логотипа -->
+    <script>
+        // Проверка и отображение cookie баннера
+        function checkCookies() {
+            const cookiesAccepted = getCookie('cookies_accepted');
+            if (!cookiesAccepted) {
+                document.getElementById('cookieBanner').classList.add('active');
+            }
+        }
+
+        // Принятие cookies
+        function acceptCookies() {
+            setCookie('cookies_accepted', 'true', 365);
+            document.getElementById('cookieBanner').classList.remove('active');
+        }
+
+        // Установка cookie
+        function setCookie(name, value, days) {
+            const date = new Date();
+            date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+            const expires = "expires=" + date.toUTCString();
+            document.cookie = name + "=" + value + ";" + expires + ";path=/";
+        }
+
+        // Получение cookie
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for (let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+            }
+            return null;
+        }
+
+        // Обработка анимации логотипа при загрузке
+        function handleLogoSplash() {
+            const logoSplash = document.getElementById('logoSplash');
+            const logoImage = document.getElementById('logoSplashImage');
+            
+       
+            if (splashShown) {
+                // Если анимация уже показывалась, скрываем splash сразу
+                logoSplash.style.display = 'none';
+            } else {
+                // Показываем анимацию и сохраняем флаг
+                setTimeout(() => {
+                    sessionStorage.setItem('splash_shown', 'true');
+                }, 3000);
+            }
+
+            // Обработка ошибки загрузки изображения
+            logoImage.onerror = function() {
+                // Если изображение не загрузилось, показываем текст
+                logoSplash.innerHTML = `
+                    <div style="text-align: center;">
+                        <h1 style="font-size: 3rem; color: #ffffff; text-shadow: 0 0 30px rgba(255, 255, 255, 0.8); animation: logoSparkle 2s ease-in-out;">
+                            LuxCarShare KZ
+                        </h1>
+                    </div>
+                `;
+            };
+        }
+
+        // Запуск проверки при загрузке страницы
+        window.onload = function() {
+            handleLogoSplash();
+            checkCookies();
+        };
+    </script>
+</body>
+</html>
